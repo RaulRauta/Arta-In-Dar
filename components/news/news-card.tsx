@@ -10,7 +10,7 @@ type NewsCardProps = {
 
 export function NewsCard({ post, index }: NewsCardProps) {
   return (
-    <Link className={`news-card news-card--${post.cardStyle}`} href={`/noutati/${post.slug}`}>
+    <Link className={`news-card news-card--${post.cardStyle}`} href={`/asalt-si-in-lumea-virtuala/${post.slug}`}>
       <span className="news-card__number">{String(index + 1).padStart(2, "0")}</span>
       <span className="news-card__staff" aria-hidden="true">
         <i />

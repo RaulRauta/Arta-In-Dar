@@ -5,10 +5,10 @@ import { NewsCard } from "@/components/news/news-card";
 import { getNewsPosts } from "@/lib/news";
 
 export const metadata: Metadata = {
-  title: "Noutăți",
-  description: "Noutăți, evenimente și povești recente din activitatea Asociației Arta în dar.",
+  title: "Asalt și în lumea virtuală",
+  description: "Asalt și în lumea virtuală: evenimente și povești recente din activitatea Asociației Arta în dar.",
   alternates: {
-    canonical: "/noutati",
+    canonical: "/asalt-si-in-lumea-virtuala",
   },
 };
 
@@ -50,7 +50,7 @@ async function NewsSections() {
           ) : (
             <Reveal className="news-empty">
               <span aria-hidden="true">𝄞</span>
-              <h2>Noutățile se vor scrie aici.</h2>
+              <h2>Primele povești se vor scrie aici.</h2>
               <p>
                 În curând, aici vor apărea evenimente, oameni, ateliere și pași
                 mici care compun ritmul asociației.
@@ -69,7 +69,7 @@ function NewsSectionsFallback() {
       <div className="shell">
         <div className="section-loading section-loading--news">
           <span />
-          <p className="eyebrow">Noutățile se acordează</p>
+          <p className="eyebrow">Poveștile se acordează</p>
           <h2>Partitura se deschide imediat.</h2>
         </div>
       </div>
@@ -89,9 +89,9 @@ export default function NewsPage() {
         <div className="shell news-hero__inner">
           <Reveal className="news-hero__copy">
             <p className="eyebrow">Partitură vie</p>
-            <h1>
-              Noutăți
-              <em> care se aud.</em>
+            <h1 className="news-hero__renamed-title">
+              Asalt și în
+              <em> lumea virtuală</em>
             </h1>
             <p>
               Evenimente, oameni, ateliere și pași mici care compun ritmul asociației. O pagină ca o

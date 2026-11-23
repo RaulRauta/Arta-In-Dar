@@ -2138,7 +2138,7 @@ main :is(h1,h2,h3,h4) span{
 }
 }
 
-/* Noutăți · partitură vie */
+/* Asalt și în lumea virtuală · partitură vie */
 .art-preview--music{
   background:#efe2c8;
   color:#30251d;
@@ -2614,6 +2614,11 @@ main :is(h1,h2,h3,h4) span{
   font-weight:900;
   letter-spacing:.12em;
   text-transform:uppercase;
+}
+
+.news-hero__copy h1.news-hero__renamed-title{
+  font-size:clamp(3.2rem,6.5vw,7rem);
+  line-height:.98;
 }
 
 .news-post-hero__image{

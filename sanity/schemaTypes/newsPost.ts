@@ -5,7 +5,7 @@ import { safeLinkValidation } from "./safeLinkValidation";
 
 export const newsPost = defineType({
   name: "newsPost",
-  title: "Noutăți",
+  title: "Asalt și în lumea virtuală",
   type: "document",
   fields: [
     defineField({

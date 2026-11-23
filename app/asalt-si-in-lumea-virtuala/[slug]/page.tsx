@@ -391,7 +391,7 @@ export async function generateMetadata({ params }: NewsPostPageProps): Promise<M
     title: post.title,
     description: post.lead || post.cardSummary || "Noutate publicată de Asociația Arta în dar.",
     alternates: {
-      canonical: `/noutati/${post.slug}`,
+      canonical: `/asalt-si-in-lumea-virtuala/${post.slug}`,
     },
     openGraph: {
       title: post.title,
@@ -420,8 +420,8 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
           </div>
           <div className="shell news-post-hero__inner">
             <div className="news-post-hero__copy">
-              <Link href="/noutati" className="news-back-link">
-                ← Înapoi la noutăți
+              <Link href="/asalt-si-in-lumea-virtuala" className="news-back-link">
+                ← Asalt și în lumea virtuală
               </Link>
               <p className="eyebrow">
                 {post.category || "Noutate"} · {formatNewsDate(post.publishedAt)}
@@ -460,7 +460,7 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
               <PortableText value={post.content} components={portableTextComponents} />
             ) : (
               <p>
-                Povestea acestei noutăți se pregătește. În curând, pagina va
+                Povestea acestui articol se pregătește. În curând, pagina va
                 aduna aici text, imagini și detalii.
               </p>
             )}

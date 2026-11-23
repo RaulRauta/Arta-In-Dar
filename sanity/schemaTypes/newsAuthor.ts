@@ -2,7 +2,7 @@ import { defineField, defineType } from "sanity";
 
 export const newsAuthor = defineType({
   name: "newsAuthor",
-  title: "Noutăți · Autor",
+  title: "Asalt și în lumea virtuală · Autor",
   type: "document",
   fields: [
     defineField({
@@ -74,7 +74,7 @@ export const newsAuthor = defineType({
     prepare({ title, subtitle }) {
       return {
         title,
-        subtitle: subtitle || "Autor noutăți",
+        subtitle: subtitle || "Autor articol",
       };
     },
   },

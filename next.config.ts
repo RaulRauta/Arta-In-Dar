@@ -121,6 +121,13 @@ const sanityStudioSecurityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{
+      source: "/noutati/:path*",
+      destination: "/asalt-si-in-lumea-virtuala/:path*",
+      permanent: true,
+    }];
+  },
   images: {
     remotePatterns: [
       {

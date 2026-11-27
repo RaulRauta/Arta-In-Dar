@@ -2397,8 +2397,35 @@ main :is(h1,h2,h3,h4) span{
 
 .news-featured__grid{
   display:grid;
-  align-items:end;
+  align-items:center;
   gap:2rem;
+}
+
+.news-featured{
+  padding-block:clamp(2.5rem,5vw,5rem);
+}
+
+.news-featured .news-featured__grid h2{
+  font-size:clamp(2.5rem,4.5vw,4.5rem);
+}
+
+.news-featured__card .news-card{
+  min-height:0;
+}
+
+.news-featured__card .news-card__image{
+  display:flex;
+  justify-content:center;
+  background:transparent;
+  border:0;
+}
+
+.news-featured__card .news-card__image img{
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:clamp(16rem,42svh,25rem);
+  object-fit:contain;
 }
 
 .news-featured h2,

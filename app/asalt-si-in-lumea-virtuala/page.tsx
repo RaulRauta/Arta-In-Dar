@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Reveal } from "@/components/home/reveal";
 import { NewsCard } from "@/components/news/news-card";
-import { getNewsPosts } from "@/lib/news";
+import { formatNewsDate, getNewsPosts } from "@/lib/news";
 
 export const metadata: Metadata = {
   title: "Asalt și în lumea virtuală",
@@ -20,13 +22,21 @@ async function NewsSections() {
     <>
       {featured ? (
         <section className="news-featured" aria-labelledby="news-featured-title">
-          <div className="shell news-featured__grid">
-            <Reveal>
-              <p className="eyebrow">Prima notă</p>
-              <h2 id="news-featured-title">{featured.cardTitle || featured.title}</h2>
-            </Reveal>
-            <Reveal className="news-featured__card" delay={0.08}>
-              <NewsCard post={featured} index={0} />
+          <div className="shell">
+            <Reveal className="news-spotlight">
+              {featured.cardImage ? (
+                <Link className="news-spotlight__visual" href={`/asalt-si-in-lumea-virtuala/${featured.slug}`} aria-label={`Citește: ${featured.cardTitle || featured.title}`}>
+                  <Image src={featured.cardImage} alt={featured.cardImageAlt || featured.title} width={featured.cardImageDimensions?.width || 1000} height={featured.cardImageDimensions?.height || 760} sizes="(max-width: 799px) 85vw, 34vw" />
+                </Link>
+              ) : null}
+              <div className="news-spotlight__copy">
+                <p className="eyebrow">În prim-plan</p>
+                <p className="news-spotlight__meta">{featured.category || "Comunitate"} · {formatNewsDate(featured.publishedAt)}</p>
+                <h2 id="news-featured-title"><Link href={`/asalt-si-in-lumea-virtuala/${featured.slug}`}>{featured.cardTitle || featured.title}</Link></h2>
+                {featured.cardSummary ? <p className="news-spotlight__summary">{featured.cardSummary}</p> : null}
+                <p className="news-spotlight__author">O poveste de <strong>{featured.author?.name || "Arta în dar"}</strong></p>
+                <Link className="news-spotlight__cta" href={`/asalt-si-in-lumea-virtuala/${featured.slug}`}>Citește povestea <span aria-hidden="true">↗</span></Link>
+              </div>
             </Reveal>
           </div>
         </section>

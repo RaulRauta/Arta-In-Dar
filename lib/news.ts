@@ -26,6 +26,7 @@ export type NewsPostCard = {
   cardStyle: NewsCardStyle;
   cardImage?: string;
   cardImageAlt?: string;
+  cardImageDimensions?: { width: number; height: number };
   author?: NewsAuthor;
   coAuthors?: NewsAuthor[];
   featured?: boolean;
@@ -134,6 +135,7 @@ const newsListQuery = groq`
     order,
     "cardImage": cardImage.asset->url,
     "cardImageAlt": coalesce(cardImage.alt, cardTitle, title),
+    "cardImageDimensions": cardImage.asset->metadata.dimensions{width, height},
     "author": author->{
       "id": _id,
       name,
@@ -182,6 +184,7 @@ const newsPostQuery = groq`
     ctaHref,
     "cardImage": cardImage.asset->url,
     "cardImageAlt": coalesce(cardImage.alt, cardTitle, title),
+    "cardImageDimensions": cardImage.asset->metadata.dimensions{width, height},
     "heroImage": heroImage.asset->url,
     "heroImageAlt": coalesce(heroImage.alt, title),
     "articleImageDimensions": coalesce(heroImage.asset->metadata.dimensions, cardImage.asset->metadata.dimensions){width, height},

@@ -21,7 +21,13 @@ export function NewsCard({ post, index }: NewsCardProps) {
       </span>
       {post.cardImage ? (
         <span className="news-card__image">
-          <Image src={post.cardImage} alt={post.cardImageAlt || post.title} fill sizes="(max-width: 767px) 90vw, 34vw" />
+          <Image
+            src={post.cardImage}
+            alt={post.cardImageAlt || post.title}
+            width={post.cardImageDimensions?.width || 1000}
+            height={post.cardImageDimensions?.height || 760}
+            sizes="(max-width: 767px) 90vw, (max-width: 1023px) 46vw, 34vw"
+          />
         </span>
       ) : (
         <span className="news-card__symbol" aria-hidden="true">
@@ -40,7 +46,7 @@ export function NewsCard({ post, index }: NewsCardProps) {
       <strong>{post.cardTitle || post.title}</strong>
       {post.cardSummary ? <span className="news-card__summary">{post.cardSummary}</span> : null}
       <span className="news-card__open">
-        Citește noutatea <ArrowUpRight className="size-4" />
+        Citește povestea <ArrowUpRight className="size-4" />
       </span>
     </Link>
   );

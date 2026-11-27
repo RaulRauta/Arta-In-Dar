@@ -3933,6 +3933,35 @@ main :is(h1,h2,h3,h4) span{
   }
 }
 
+.news-post-page .news-post-hero{
+  min-height:0;
+  padding-bottom:clamp(1.5rem,3vw,3rem);
+}
+
+.news-post-page .news-ensemble{
+  padding-block:clamp(1.5rem,3vw,2.75rem);
+}
+
+.news-post-page .news-article{
+  padding-block:clamp(1.5rem,3vw,3rem);
+}
+
+.news-post-page .news-article__sheet{
+  padding-block:clamp(1.5rem,3vw,2.5rem);
+}
+
+.news-post-page .news-article__sheet > :first-child{
+  margin-top:0;
+}
+
+.news-post-page .news-article__sheet--composed .news-structured{
+  gap:clamp(1.25rem,2.5vw,2rem);
+}
+
+.news-post-page .news-template{
+  margin-block:1.5rem;
+}
+
 .news-ensemble{
   position:relative;
   overflow:hidden;

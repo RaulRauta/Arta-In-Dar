@@ -2422,6 +2422,15 @@ main :is(h1,h2,h3,h4) span{
   padding-block:clamp(2.5rem,5vw,5rem);
 }
 
+.news-page .news-hero{
+  min-height:0;
+  padding-bottom:clamp(1.5rem,3vw,3rem);
+}
+
+.news-page .news-featured{
+  padding-top:clamp(1.5rem,2.5vw,2.5rem);
+}
+
 .news-featured .news-featured__grid h2{
   font-size:clamp(2.5rem,4.5vw,4.5rem);
 }

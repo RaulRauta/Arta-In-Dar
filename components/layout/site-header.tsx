@@ -7,7 +7,7 @@ import { navigation } from "@/lib/site-data";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { Logo } from "./logo";
 
-export function SiteHeader() {
+export function SiteHeader({ paper = false }: { paper?: boolean }) {
   const [open, setOpen] = useState(false);
   const [activeArt, setActiveArt] = useState<(typeof navigation)[number] | null>(null);
 
@@ -17,9 +17,9 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header style={{ viewTransitionName: "site-header" }} className="site-header absolute inset-x-0 top-0 z-50 text-cream">
+    <header style={{ viewTransitionName: "site-header" }} className={`site-header absolute inset-x-0 top-0 z-50 ${paper ? "site-header--paper text-ink" : "text-cream"}`}>
       <div className="shell relative z-10 flex h-18 items-center justify-between">
-        <Logo light />
+        <Logo light={!paper} />
         <nav onMouseLeave={() => setActiveArt(null)} aria-label="Navigație principală" className="hidden items-center gap-3 lg:flex xl:gap-5 2xl:gap-7">
           {navigation.map((item) => (
             <Link onMouseEnter={() => setActiveArt(item)} onFocus={() => setActiveArt(item)} onMouseDown={() => setActiveArt(null)} onClick={(event) => { setActiveArt(null); event.currentTarget.blur(); }} key={item.href} href={item.href} className="nav-link whitespace-nowrap text-[8px] font-semibold uppercase tracking-[0.08em] xl:text-[9px] xl:tracking-[0.1em] 2xl:text-[10px]">

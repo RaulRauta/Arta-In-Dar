@@ -3939,7 +3939,47 @@ main :is(h1,h2,h3,h4) span{
 
 .news-post-page .news-post-hero{
   min-height:0;
+  background:linear-gradient(180deg,#30271f 0,#30271f 5rem,#f3e8d2 5rem,#f7f1e8 100%);
+  color:#2d241f;
   padding-bottom:clamp(1.5rem,3vw,3rem);
+}
+
+.news-post-page .news-post-hero__copy{
+  min-width:0;
+  width:100%;
+}
+
+.news-post-page .news-post-hero__copy h1{
+  font-size:clamp(2.15rem,4.2vw,4.25rem);
+  line-height:1.08;
+  letter-spacing:-.035em;
+  color:#2d241f;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+
+.news-post-page .news-post-hero__copy h1 em{
+  color:#5f6f52;
+}
+
+.news-post-page .news-post-hero__copy > p:last-child{
+  padding:0 0 0 1rem;
+  border-left:2px solid #b86b45;
+  background:none;
+  color:#594c40;
+  font-size:clamp(.95rem,1.3vw,1.1rem);
+  line-height:1.8;
+  text-shadow:none;
+  backdrop-filter:none;
+}
+
+.news-post-page .news-post-hero__copy .eyebrow,
+.news-post-page .news-post-hero__copy .news-back-link{
+  color:#85412e;
+}
+
+.news-post-page .news-post-hero__lines{
+  opacity:.22;
 }
 
 .news-post-page .news-ensemble{

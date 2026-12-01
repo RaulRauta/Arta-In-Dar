@@ -2306,7 +2306,7 @@ main :is(h1,h2,h3,h4) span{
 }
 
 .news-hero__copy>p:last-child,
-.news-post-hero__copy>p:last-child{
+.news-post-hero__copy>.news-post-hero__lead{
   margin-top:1.5rem;
   max-width:42rem;
   color:#f6ead6;
@@ -3782,7 +3782,7 @@ main :is(h1,h2,h3,h4) span{
 .documents-hero__copy p:last-child,
 .distinctions-hero__copy p:last-child,
 .news-hero__copy>p:last-child,
-.news-post-hero__copy>p:last-child{
+.news-post-hero__copy>.news-post-hero__lead{
   color:#f6ead6;
 }
 
@@ -3900,7 +3900,7 @@ main :is(h1,h2,h3,h4) span{
 .documents-hero__copy p:last-child,
 .distinctions-hero__copy p:last-child,
 .news-hero__copy>p:last-child,
-.news-post-hero__copy>p:last-child{
+.news-post-hero__copy>.news-post-hero__lead{
   width:fit-content;
   max-width:min(42rem,100%);
   border-left-color:rgba(246,234,214,.62);
@@ -3988,7 +3988,7 @@ main :is(h1,h2,h3,h4) span{
   color:#d9b85f;
 }
 
-.news-post-page .news-post-hero__copy > p:last-child{
+.news-post-page .news-post-hero__copy > .news-post-hero__lead{
   padding:0 0 0 1rem;
   border-left:2px solid #d9b85f;
   background:none;
@@ -4006,6 +4006,20 @@ main :is(h1,h2,h3,h4) span{
 
 .news-post-page .news-post-hero__lines{
   opacity:.22;
+}
+
+.news-post-hero__staff{
+  width:100%;
+  max-width:38rem;
+  margin-top:clamp(1.25rem,3vw,2.5rem);
+  color:#d9b85f;
+  pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 85%,transparent);
+}
+.news-post-hero__staff svg{
+  display:block;
+  width:100%;
+  height:auto;
 }
 
 .news-post-page .news-ensemble{

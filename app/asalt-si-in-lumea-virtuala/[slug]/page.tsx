@@ -427,7 +427,24 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
                 {post.category || "Noutate"} · {formatNewsDate(post.publishedAt)}
               </p>
               <h1>{post.title}</h1>
-              {post.lead ? <p>{post.lead}</p> : null}
+              {post.lead ? <p className="news-post-hero__lead">{post.lead}</p> : null}
+              <div className="news-post-hero__staff" aria-hidden="true">
+                <svg viewBox="0 0 640 100" fill="none">
+                  <g stroke="currentColor" strokeWidth=".7" opacity=".35">
+                    <path d="M0 30H640M0 40H640M0 50H640M0 60H640M0 70H640" />
+                  </g>
+                  <g fill="currentColor" opacity=".8">
+                    <ellipse cx="92" cy="61" rx="8" ry="5" transform="rotate(-20 92 61)" />
+                    <ellipse cx="239" cy="51" rx="8" ry="5" transform="rotate(-20 239 51)" />
+                    <ellipse cx="285" cy="41" rx="8" ry="5" transform="rotate(-20 285 41)" />
+                    <ellipse cx="463" cy="66" rx="8" ry="5" transform="rotate(-20 463 66)" />
+                  </g>
+                  <g stroke="currentColor" strokeWidth="1.5" opacity=".8">
+                    <path d="M99 60V22M246 50V15L292 5V40M246 22L292 12M470 65V27Q492 34 481 46" />
+                    <path d="M340 83Q366 73 396 81" strokeWidth=".7" opacity=".5" />
+                  </g>
+                </svg>
+              </div>
             </div>
             <div className={`news-post-hero__image news-post-hero__image--${post.cardStyle}${post.heroImage || post.cardImage ? " news-post-hero__image--natural" : ""}`}>
               {post.heroImage || post.cardImage ? (

@@ -3939,9 +3939,9 @@ main :is(h1,h2,h3,h4) span{
 
 .news-post-page .news-post-hero{
   min-height:0;
-  background:#f7f1e8;
+  background:radial-gradient(ellipse at 85% 20%,rgba(201,162,77,.12),transparent 55%),#30271f;
   padding-top:7rem;
-  color:#2d241f;
+  color:#f7f1e8;
   padding-bottom:clamp(1.5rem,3vw,3rem);
 }
 
@@ -3979,20 +3979,20 @@ main :is(h1,h2,h3,h4) span{
   font-size:clamp(2.15rem,4.2vw,4.25rem);
   line-height:1.08;
   letter-spacing:-.035em;
-  color:#2d241f;
+  color:#f7f1e8;
   text-wrap:balance;
   overflow-wrap:anywhere;
 }
 
 .news-post-page .news-post-hero__copy h1 em{
-  color:#5f6f52;
+  color:#d9b85f;
 }
 
 .news-post-page .news-post-hero__copy > p:last-child{
   padding:0 0 0 1rem;
-  border-left:2px solid #b86b45;
+  border-left:2px solid #d9b85f;
   background:none;
-  color:#594c40;
+  color:#ecdfca;
   font-size:clamp(.95rem,1.3vw,1.1rem);
   line-height:1.8;
   text-shadow:none;
@@ -4001,7 +4001,7 @@ main :is(h1,h2,h3,h4) span{
 
 .news-post-page .news-post-hero__copy .eyebrow,
 .news-post-page .news-post-hero__copy .news-back-link{
-  color:#85412e;
+  color:#e1bd66;
 }
 
 .news-post-page .news-post-hero__lines{

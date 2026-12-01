@@ -19,7 +19,7 @@ export function SiteChrome({ children }: Readonly<{ children: React.ReactNode }>
       <a href="#continut" className="skip-link">
         Sari la conținut
       </a>
-      <SiteHeader paper={Boolean(pathname?.startsWith("/asalt-si-in-lumea-virtuala/"))} />
+      <SiteHeader />
       <NavigationTransition />
       <ViewTransition name="page-content" default="page-shift">
         <div id="continut">{children}</div>

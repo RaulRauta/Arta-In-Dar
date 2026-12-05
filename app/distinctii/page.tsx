@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { DistinctionsGallery } from "@/components/distinctions/distinctions-gallery";
 import { Reveal } from "@/components/home/reveal";
 import { getDistinctions } from "@/lib/distinctions";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 
 export default async function DistinctionsPage() {
   const distinctions = await getDistinctions();
+  const latest = [...distinctions].sort((a, b) => Number(b.year) - Number(a.year) || (a.order ?? 0) - (b.order ?? 0))[0];
   const years = new Set(distinctions.map((item) => item.year).filter(Boolean));
 
   const distinctionStats = [
@@ -53,14 +55,21 @@ export default async function DistinctionsPage() {
               mai multă grijă.
             </p>
           </Reveal>
-          <Reveal className="hero-medallion" delay={0.08}>
+          {latest?.image ? (
+            <Reveal className="distinctions-latest" delay={0.08}>
+              <p className="eyebrow">Cea mai recentă recunoaștere · {latest.year}</p>
+              <Image src={latest.image} alt={latest.imageAlt || latest.title} width={latest.imageDimensions?.width || 1200} height={latest.imageDimensions?.height || 900} sizes="(max-width: 767px) 90vw, 42vw" priority />
+              <h2>{latest.title}</h2>
+              {latest.category ? <p>{latest.category}</p> : null}
+            </Reveal>
+          ) : <Reveal className="hero-medallion" delay={0.08}>
             <span className="hero-medallion__ribbon" />
             <div className="hero-medallion__coin">
               <small>Arta în dar</small>
               <strong>2024—2026</strong>
               <i />
             </div>
-          </Reveal>
+          </Reveal>}
         </div>
       </section>
 

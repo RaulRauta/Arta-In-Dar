@@ -57,8 +57,11 @@ export default async function DistinctionsPage() {
           </Reveal>
           {latest?.image ? (
             <Reveal className="distinctions-latest" delay={0.08}>
-              <p className="eyebrow">Cea mai recentă recunoaștere · {latest.year}</p>
-              <Image src={latest.image} alt={latest.imageAlt || latest.title} width={latest.imageDimensions?.width || 1200} height={latest.imageDimensions?.height || 900} sizes="(max-width: 767px) 90vw, 42vw" priority />
+              <div className="distinctions-latest__label"><span aria-hidden="true" />Recunoaștere · {latest.year}</div>
+              <div className="distinctions-latest__portrait">
+                <span className="distinctions-latest__year" aria-hidden="true">{latest.year}</span>
+                <Image src={latest.image} alt={latest.imageAlt || latest.title} width={latest.imageDimensions?.width || 1200} height={latest.imageDimensions?.height || 900} sizes="(max-width: 767px) 90vw, 42vw" priority />
+              </div>
               <h2>{latest.title}</h2>
               {latest.category ? <p>{latest.category}</p> : null}
             </Reveal>

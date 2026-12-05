@@ -1556,7 +1556,33 @@ html[data-route-pending="true"] button{
 
 @media(min-width:800px){
   .distinction-modal__content{
-    grid-template-columns:1fr 1fr;
+    display:flow-root;
+    padding:clamp(1.5rem,3vw,2.5rem);
+  }
+
+  .distinction-modal__content .distinction-modal__image{
+    float:left;
+    width:48%;
+    margin:0 clamp(1.5rem,3vw,2.5rem) 1rem 0;
+  }
+
+  .distinction-modal__copy{
+    display:block;
+    padding:0;
+  }
+
+  .distinction-modal__rule{
+    width:auto;
+    overflow:hidden;
+    margin-block:1.5rem;
+  }
+
+  .distinction-modal__copy h3{
+    font-size:clamp(2rem,3vw,3rem);
+  }
+
+  .distinction-modal__description p{
+    overflow-wrap:break-word;
   }
 }
 

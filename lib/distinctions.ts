@@ -9,6 +9,7 @@ export type Distinction = {
   tone: "gold" | "bronze" | "paper";
   image?: string;
   imageAlt?: string;
+  imageDimensions?: { width: number; height: number };
   description?: string;
   order?: number;
 };
@@ -23,7 +24,8 @@ const distinctionsQuery = groq`
     description,
     order,
     "image": image.asset->url,
-    "imageAlt": coalesce(image.alt, title)
+    "imageAlt": coalesce(image.alt, title),
+    "imageDimensions": image.asset->metadata.dimensions{width, height}
   }
 `;
 

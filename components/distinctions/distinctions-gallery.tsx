@@ -180,12 +180,13 @@ export function DistinctionsGallery({
                   exit={{ opacity: 0, x: -18 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="distinction-modal__image">
+                  <div className={`distinction-modal__image${active.image ? " distinction-modal__image--natural" : ""}`}>
                     {active.image ? (
                       <Image
                         src={active.image}
                         alt={active.imageAlt || active.title}
-                        fill
+                        width={active.imageDimensions?.width || 1200}
+                        height={active.imageDimensions?.height || 900}
                         sizes="(max-width: 900px) 92vw, 46vw"
                         className="object-contain"
                       />
